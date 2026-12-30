@@ -21,15 +21,17 @@ El navegador del destinatario debe admitir Web Workers y Origin Private File Sys
 
 ## Prerrequisitos
 
-Antes de empezar, asegúrate de tener una base de datos **PostgreSQL 17** disponible. Si usas el método de Docker Compose, se incluye un contenedor de base de datos en el ejemplo.
+Las instalaciones nuevas guardan los metadatos en disco por defecto. Elige un directorio de subidas persistente con permisos de escritura. Antes de actualizar, revisa los [ajustes de almacenamiento](./configuration.mdx) para conservar los enlaces existentes.
+
+:::note
+Si prefieres usar PostgreSQL como base de datos relacional para los metadatos de las subidas, inicia una instancia de PostgreSQL y [configura la conexión](./configuration.mdx#base-de-datos).
+:::
 
 ## Instalar con Docker Compose (Recomendado)
 
-Usar Docker es la forma más fácil de poner en marcha *Miku Push!*. Recomendamos usar Docker Compose para gestionar el servidor y su base de datos.
-
 ### 1. Crea un `docker-compose.yml`
 
-Crea un nuevo directorio para *Miku Push!* y crea un archivo `docker-compose.yml`:
+Crea un directorio para *Miku Push!* y guarda el siguiente contenido en `docker-compose.yml`. El volumen conserva las subidas y el estado del servidor al recrear el contenedor.
 
 ```yaml
 services:
@@ -39,25 +41,6 @@ services:
       - "8080:8080"
     volumes:
       - ./data:/srv/data
-      - ./config.yaml:/srv/config.yaml:ro # opcional, solo si quieres configurar el servidor a través del archivo de configuración
-    environment:
-      - MIKU_PUSH_DATABASE_HOST=postgres
-      - MIKU_PUSH_DATABASE_PORT=5432
-      - MIKU_PUSH_DATABASE_NAME=miku_push
-      - MIKU_PUSH_DATABASE_USER=miku_push
-      - MIKU_PUSH_DATABASE_PASSWORD=miku_push
-
-  postgres:
-    image: postgres:17
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    environment:
-      - POSTGRES_DB=miku_push
-      - POSTGRES_USER=miku_push
-      - POSTGRES_PASSWORD=miku_push
-
-volumes:
-  postgres_data:
 ```
 
 ### 2. Configuración
@@ -68,7 +51,7 @@ Puedes descargar una plantilla para el archivo `config.yaml`:
 curl -L https://raw.githubusercontent.com/mikupush/server/refs/heads/main/config.example.yaml -o config.yaml
 ```
 
-Si necesitas personalizar la configuración del servidor, puedes editar este archivo o usar Variables de Entorno. 
+Para usar este archivo, edítalo y añade `- ./config.yaml:/srv/config.yaml:ro` en la sección `volumes` de `docker-compose.yml`. También puedes usar variables de entorno.
 
 Consulta la página de [Configuración](./configuration.mdx) para una lista completa de las opciones disponibles y sus prioridades.
 
@@ -82,7 +65,7 @@ También puedes añadir configuraciones directamente a tu `docker-compose.yml`:
 
 ### 3. Inicia el servidor
 
-Ejecuta el siguiente comando para iniciar los contenedores en segundo plano:
+Ejecuta el siguiente comando para iniciar el contenedor en segundo plano:
 
 ```bash
 docker compose up -d
@@ -102,9 +85,11 @@ Siempre puedes descargar la última versión del paquete directamente desde GitH
 
 <LatestReleaseLinks />
 
+El paquete también instala `mikupush-server-postgres-to-filesystem` en `/usr/bin`. La guía [Copiar los metadatos de subidas desde PostgreSQL](./migrate-upload-metadata.mdx) explica cómo usarla.
+
 ### 2. Configuración
 
-El archivo de configuración se encuentra en `/etc/io.mikupush.server/config.yaml`. Edítalo para configurar tu conexión a la base de datos u otros ajustes:
+Edita `/etc/io.mikupush.server/config.yaml` para cambiar las rutas de almacenamiento.
 
 ```bash
 sudo nano /etc/io.mikupush.server/config.yaml
@@ -140,6 +125,7 @@ El archivo contiene los siguientes ficheros:
 | Fichero | Descripción |
 | :--- | :--- |
 | `mikupush-server` | Binario del servidor. |
+| `mikupush-server-postgres-to-filesystem` | Herramienta de migración de metadatos de subidas. |
 | `config.yaml` | Archivo de configuración por defecto. |
 | `dist/` | Archivos estáticos y plantillas de la interfaz de usuario web precompilados. |
 | `mikupush-server.service` | Archivo de unidad de systemd. |
@@ -176,7 +162,7 @@ sudo chown -R mikupush:mikupush /opt/mikupush-server
 
 ### 4. Configuración
 
-Edita el `config.yaml` incluido para apuntar a las rutas correctas y configurar tu conexión a la base de datos:
+Edita el archivo `config.yaml` incluido para indicar las rutas de almacenamiento.
 
 ```bash
 sudo nano /opt/mikupush-server/config.yaml

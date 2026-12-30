@@ -1,0 +1,59 @@
+---
+sidebar_position: 5
+---
+
+# Copiar los metadatos de subidas desde PostgreSQL
+
+La herramienta `mikupush-server-postgres-to-filesystem` lee los registros de subidas de PostgreSQL y crea un archivo `metadata.json` en el directorio de cada subida. Conserva el identificador, el nombre, el tamaño, el tipo de contenido, el estado de subida por partes y las fechas. El contenido de los archivos permanece en su ubicación y los registros de PostgreSQL siguen disponibles para el servidor.
+
+## Prepara la copia
+
+Antes de copiar, detén los procesos del servidor que escriban en la base de datos de origen o en el directorio de subidas. Ejecuta una sola copia a la vez para el mismo directorio. Así, los metadatos copiados se mantienen sincronizados con los archivos almacenados.
+
+Mantén PostgreSQL configurado hasta que la copia termine correctamente. La herramienta requiere una sección `database` o al menos una variable de conexión a PostgreSQL. Si antes usabas la conexión predeterminada, indica `database: {}`.
+
+## Copia los metadatos
+
+Usa el comando que corresponda a tu instalación. La herramienta usa los ajustes de conexión a la base de datos y `upload.directory`, con las mismas variables de entorno que el servidor. Si la ruta de subidas es relativa, usa el mismo directorio de trabajo que el servidor. Ejecuta la herramienta con una cuenta que pueda leer la configuración y escribir en el directorio de subidas.
+
+### Docker Compose
+
+La imagen del servidor incluye la herramienta en su `PATH`. Con el archivo de ejemplo de Compose, detén el servicio `server` y ejecuta la herramienta en un contenedor temporal con la misma configuración y el mismo volumen de subidas. Mantén PostgreSQL en marcha durante la copia.
+
+```bash
+docker compose stop server
+docker compose run --rm --entrypoint mikupush-server-postgres-to-filesystem server --config /srv/config.yaml
+```
+
+### Paquete Debian
+
+La herramienta se instala en `/usr/bin`.
+
+```bash
+mikupush-server-postgres-to-filesystem --config /etc/io.mikupush.server/config.yaml
+```
+
+### Archivo tar de Linux
+
+Ejecuta la herramienta junto a `mikupush-server` en el directorio extraído.
+
+```bash
+./mikupush-server-postgres-to-filesystem --config ./config.yaml
+```
+
+### Código fuente
+
+Compila y ejecuta la herramienta desde el repositorio del servidor. Ajusta la ruta de configuración a tu instalación.
+
+```bash
+cargo build --locked --release -p mikupush-server-postgres-to-filesystem
+./target/release/mikupush-server-postgres-to-filesystem --config /etc/io.mikupush.server/config.yaml
+```
+
+## Verifica la copia
+
+Al terminar, la herramienta indica cuántos registros copió y cuántos ya tenían metadatos idénticos. Si encuentra un `metadata.json` distinto o ilegible, se detiene e indica el identificador de la subida. Resuelve la diferencia y vuelve a ejecutar el comando. La herramienta omite los registros ya copiados cuyos metadatos coinciden.
+
+## Cambia el servidor al almacenamiento en disco
+
+Para completar el cambio, conserva la misma ruta en `upload.directory`, elimina toda la sección `database` y retira las cinco variables `MIKU_PUSH_DATABASE_*` del servicio, de Compose y de `.env`. Reinicia el servidor o recrea el servicio con `docker compose up -d server`. Comprueba un enlace de descarga existente antes de aceptar nuevas subidas. Conserva una copia de seguridad de PostgreSQL. Los registros nuevos del sistema de archivos no se copian de vuelta a PostgreSQL.

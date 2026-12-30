@@ -82,7 +82,7 @@ make linux-release
 
 Estos *targets* se ejecutan, en orden:
 1. `npm run build` — construye la interfaz de usuario web en `dist/`.
-2. `cargo build` para debug o `cargo build --release` para release — compila el binario del servidor con el perfil correspondiente.
+2. Cargo compila el servidor y la herramienta de migración con el perfil seleccionado.
 3. `scripts/deb-package.sh` — crea el paquete `.deb`.
 4. `scripts/tar-package.sh` — crea el archivo `.tar.gz`.
 
@@ -95,6 +95,7 @@ Después de una compilación completa, los archivos generados se encuentran en `
 | paquete `.deb` | `target/<profile>/bundle/mikupush-server_<version>_<arch>.deb` |
 | archivo `.tar.gz` | `target/<profile>/bundle/mikupush-server_<version>_<arch>.tar.gz` |
 | Binario del servidor | `target/<profile>/mikupush-server` |
+| Herramienta de migración | `target/<profile>/mikupush-server-postgres-to-filesystem` |
 
 Donde `<profile>` es `debug` o `release`, `<version>` se lee del archivo `VERSION`, y `<arch>` es la arquitectura de tu sistema (p.ej. `amd64`, `arm64`).
 
@@ -105,6 +106,7 @@ El **paquete `.deb`** instala los archivos en las rutas estándar del sistema:
 | Archivo | Instalado en |
 | :--- | :--- |
 | Binario del servidor | `/usr/bin/mikupush-server` |
+| Herramienta de migración | `/usr/bin/mikupush-server-postgres-to-filesystem` |
 | Configuración | `/etc/io.mikupush.server/config.yaml` |
 | Interfaz de usuario web | `/usr/share/io.mikupush.server/dist/` |
 | Servicio Systemd | `/etc/systemd/system/mikupush-server.service` |
@@ -114,6 +116,7 @@ El **archivo `.tar.gz`** contiene todos los archivos en una estructura plana, li
 | Archivo | Descripción |
 | :--- | :--- |
 | `mikupush-server` | Binario del servidor. |
+| `mikupush-server-postgres-to-filesystem` | Herramienta de migración de metadatos de subidas. |
 | `config.yaml` | Archivo de configuración por defecto. |
 | `dist/` | Archivos estáticos y plantillas de la interfaz de usuario web precompilados. |
 | `mikupush-server.service` | Archivo de unidad de Systemd. |

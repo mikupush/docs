@@ -1,0 +1,21 @@
+---
+sidebar_position: 8
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Troubleshooting
+
+## An upload failed
+
+Read the message below **Failed**. In the example, the ZIP exceeds the server’s size limit. Choose a smaller file or [switch to a server](./servers.mdx) that accepts larger uploads before retrying.
+
+<Screenshot name="error" width={1470} height={548} alt="File size limit error and retry button" />
+
+For a connection error, check the selected server and your network connection, then [retry the upload](./uploads.mdx).
+
+## A recipient cannot download the file
+
+Open [Completed uploads](./completed-uploads.mdx) and check whether the file has expired or been deleted. If it is still available, send a fresh copy of the full [encrypted link](./encryption.mdx), including everything after `#`.
+
+Recipients need a secure browser context, normally provided by HTTPS, and support for Web Workers and Origin Private File System. Encrypted downloads also use Web Crypto. The browser temporarily stores the download, so it needs sufficient free storage. See the [server download requirements](../server/installation.mdx#download-requirements) for deployment details.

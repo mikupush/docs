@@ -82,7 +82,7 @@ make linux-release
 
 These targets run, in order:
 1. `npm run build` — builds the web UI into `dist/`.
-2. `cargo build` for debug or `cargo build --release` for release — compiles the server binary with the selected profile.
+2. Cargo compiles the server and migration tool with the selected profile.
 3. `scripts/deb-package.sh` — creates the `.deb` package.
 4. `scripts/tar-package.sh` — creates the `.tar.gz` archive.
 
@@ -95,6 +95,7 @@ After a full build, the generated files are located under `target/<profile>/bund
 | `.deb` package | `target/<profile>/bundle/mikupush-server_<version>_<arch>.deb` |
 | `.tar.gz` archive | `target/<profile>/bundle/mikupush-server_<version>_<arch>.tar.gz` |
 | Server binary | `target/<profile>/mikupush-server` |
+| Migration tool | `target/<profile>/mikupush-server-postgres-to-filesystem` |
 
 Where `<profile>` is `debug` or `release`, `<version>` is read from the `VERSION` file, and `<arch>` is your system architecture (e.g. `amd64`, `arm64`).
 
@@ -105,6 +106,7 @@ The **`.deb` package** installs files to standard system paths:
 | File | Installed to |
 | :--- | :--- |
 | Server binary | `/usr/bin/mikupush-server` |
+| Migration tool | `/usr/bin/mikupush-server-postgres-to-filesystem` |
 | Configuration | `/etc/io.mikupush.server/config.yaml` |
 | Web UI | `/usr/share/io.mikupush.server/dist/` |
 | systemd service | `/etc/systemd/system/mikupush-server.service` |
@@ -114,6 +116,7 @@ The **`.tar.gz` archive** contains all files in a flat structure, ready to be ex
 | File | Description |
 | :--- | :--- |
 | `mikupush-server` | Server binary. |
+| `mikupush-server-postgres-to-filesystem` | Upload metadata migration tool. |
 | `config.yaml` | Default configuration file. |
 | `dist/` | Pre-built web UI static files and templates. |
 | `mikupush-server.service` | systemd unit file. |

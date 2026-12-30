@@ -1,0 +1,59 @@
+---
+sidebar_position: 5
+---
+
+# Copy upload metadata from PostgreSQL
+
+The `mikupush-server-postgres-to-filesystem` tool reads upload registrations from PostgreSQL and creates a `metadata.json` file in each upload directory. It preserves the upload ID, name, size, media type, chunked state, and timestamps. The file contents stay in their existing locations, and the PostgreSQL records remain available to the server.
+
+## Prepare for the copy
+
+Before the copy, stop the server processes that write to the source database or upload directory. Run one copy at a time for the same upload directory. This keeps the copied metadata consistent with the stored files.
+
+Keep PostgreSQL configured until the copy succeeds. The tool requires a `database` mapping or at least one PostgreSQL connection variable. Use `database: {}` if you previously relied on the default connection.
+
+## Copy the metadata
+
+Use the command that matches your installation. The tool uses the server database connection settings and `upload.directory`, including environment overrides. With a relative upload path, use the same working directory as the server. Run the tool under an account that can read the server configuration and write to the upload directory.
+
+### Docker Compose
+
+The server image includes the tool on its `PATH`. With the example Compose file, stop the `server` service and run the tool in a one-off container with the same configuration and upload volume. Keep PostgreSQL running for the copy.
+
+```bash
+docker compose stop server
+docker compose run --rm --entrypoint mikupush-server-postgres-to-filesystem server --config /srv/config.yaml
+```
+
+### Debian package
+
+The tool is installed in `/usr/bin`.
+
+```bash
+mikupush-server-postgres-to-filesystem --config /etc/io.mikupush.server/config.yaml
+```
+
+### Linux tarball
+
+Run the executable alongside `mikupush-server` in the extracted directory.
+
+```bash
+./mikupush-server-postgres-to-filesystem --config ./config.yaml
+```
+
+### Source checkout
+
+Build and run the tool from the server checkout, adjusting the configuration path for your installation.
+
+```bash
+cargo build --locked --release -p mikupush-server-postgres-to-filesystem
+./target/release/mikupush-server-postgres-to-filesystem --config /etc/io.mikupush.server/config.yaml
+```
+
+## Verify the copy
+
+On success, the tool reports how many registrations it copied and how many already had matching metadata. If it finds a different or unreadable `metadata.json`, it stops and reports the upload ID. Resolve the discrepancy and rerun the same command. Files copied in an earlier run are skipped if their metadata matches.
+
+## Switch the server to filesystem storage
+
+To finish the switch, keep the same `upload.directory`, remove the entire `database` section and unset all five `MIKU_PUSH_DATABASE_*` variables in the service, Compose and `.env`. Restart the server or recreate the Compose service with `docker compose up -d server`. Check an existing download link before accepting new uploads. Keep a backup of PostgreSQL. New filesystem registrations are not copied back to it.
