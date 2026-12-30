@@ -1,0 +1,31 @@
+---
+sidebar_position: 4
+---
+
+# Completed uploads
+
+To share a file again, select the [server](./servers.mdx) you uploaded it to, open **Completed uploads** and click the chain beside the file. In this example, we’re copying the link for **Hatsune Miku.png**.
+
+[![Copy link button for Hatsune Miku.png in the history](/img/client/en/history.png)](/img/client/en/history.png)
+
+## Check availability
+
+The **Status** column shows **Completed** while the file registration is current, **Expired** once it reaches its expiration time, or **Deleted** when the server no longer has the record. A file that expired can move to **Deleted** after the server removes it. To see when the app last verified a status, open **Columns** and enable **Last checked**. A dash means the app has yet to verify that upload.
+
+Select **Check statuses** to check all uploads for the selected server immediately, including those checked recently. If a check is already in progress, the app lets it finish before accepting another. After a manual check, the next automatic check waits an hour.
+
+[![Check statuses button above the upload history](/img/client/en/check-statuses.png)](/img/client/en/check-statuses.png)
+
+When you open **Completed uploads**, the app checks from newest to oldest and repeats the check at most once an hour while you stay on the page. Closing the window lets a check already in progress finish in the background as long as the app is running.
+
+### If the check fails
+
+If you see **Could not check upload statuses**, the history may show older information. This message alone does not mean the file was deleted.
+
+[![Error message after an unsuccessful status check](/img/client/en/history-error.png)](/img/client/en/history-error.png)
+
+Check your connection and click **Check statuses** again. If the server is unreachable or its version does not support status checks, the app keeps the last saved statuses and check times.
+
+## Delete a file
+
+To remove a finished upload, select its trash button in **Now uploading** or **Completed uploads** and confirm. The app checks the server associated with the upload and deletes the file if it still exists. Once the server confirms the file is gone, the app removes any matching entry from your history. If you started from **Now uploading**, the row also disappears from that list. The sharing link stops working once the file is gone. If the app cannot check or delete the file on the server, the entry stays available so you can try again.

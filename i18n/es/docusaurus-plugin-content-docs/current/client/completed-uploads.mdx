@@ -1,0 +1,31 @@
+---
+sidebar_position: 4
+---
+
+# Subidas completadas
+
+Para volver a compartir un archivo, selecciona el [servidor](./servers.mdx) al que lo subiste, abre **Subidas completadas** y pulsa la cadena junto al archivo. En este ejemplo, copiamos el enlace de **Hatsune Miku.png**.
+
+[![Botón para copiar el enlace de Hatsune Miku.png en el historial](/img/client/es/history.png)](/img/client/es/history.png)
+
+## Comprueba la disponibilidad
+
+La columna **Estado** muestra **Completada** mientras el registro siga vigente, **Caducada** cuando alcance su fecha de caducidad o **Eliminada** cuando el registro ya no exista en el servidor. Una subida caducada puede pasar a **Eliminada** cuando el servidor borre su registro. Para ver cuándo se verificó cada estado, abre **Columnas** y activa **Última comprobación**. Un guion indica que la aplicación aún no ha verificado esa subida.
+
+Pulsa **Comprobar estados** para consultar inmediatamente todas las subidas del servidor seleccionado, incluidas las revisadas hace poco. Si ya hay una comprobación en curso, la aplicación deja que termine antes de aceptar otra. Tras una comprobación manual, la siguiente comprobación automática espera una hora.
+
+[![Botón Comprobar estados encima del historial](/img/client/es/check-statuses.png)](/img/client/es/check-statuses.png)
+
+Al abrir **Subidas completadas**, la aplicación comprueba las subidas de la más reciente a la más antigua y repite la consulta como máximo una vez por hora mientras sigas en la página. Si cierras la ventana, la comprobación en curso termina en segundo plano mientras la aplicación siga ejecutándose.
+
+### Si falla la comprobación
+
+Si aparece **No se pudieron comprobar los estados de las subidas**, el historial puede mostrar datos anteriores. El aviso por sí solo no indica que se haya eliminado el archivo.
+
+[![Aviso de error al comprobar los estados de las subidas](/img/client/es/history-error.png)](/img/client/es/history-error.png)
+
+Comprueba tu conexión y vuelve a pulsar **Comprobar estados**. Si el servidor no responde o su versión no admite esta consulta, la aplicación conserva los últimos estados y las fechas de comprobación guardadas.
+
+## Elimina un archivo
+
+Para quitar una subida completada, pulsa el botón de la papelera en **Subiendo ahora** o **Subidas completadas** y confirma. La aplicación consulta el servidor asociado a la subida y borra el archivo si aún existe. En cuanto el servidor confirma que el archivo ya no está, la aplicación quita del historial la entrada correspondiente si existe. Si lo borraste desde **Subiendo ahora**, la fila también desaparece de esa lista. El enlace compartido deja de funcionar cuando el archivo desaparece. Si la aplicación no puede comprobar o borrar el archivo en el servidor, conserva la entrada para que puedas volver a intentarlo.

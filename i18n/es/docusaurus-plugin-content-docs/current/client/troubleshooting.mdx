@@ -1,0 +1,19 @@
+---
+sidebar_position: 8
+---
+
+# Solución de problemas
+
+## Ha fallado una subida
+
+Lee el mensaje debajo de **Fallida**. En el ejemplo, el ZIP supera el tamaño máximo del servidor. Elige un archivo más pequeño o [cambia a un servidor](./servers.mdx) que admita ese tamaño antes de reintentar la subida.
+
+[![Error de tamaño máximo y botón de reintento](/img/client/es/error.png)](/img/client/es/error.png)
+
+Si hay un error de conexión, comprueba el servidor seleccionado y tu conexión a la red. Después, [reintenta la subida](./uploads.mdx).
+
+## El destinatario no puede descargar el archivo
+
+Abre [Subidas completadas](./completed-uploads.mdx) y comprueba si el archivo ha caducado o se ha eliminado. Si sigue disponible, vuelve a copiar y enviar el [enlace cifrado](./encryption.mdx) completo, incluido todo lo que aparece después de `#`.
+
+El navegador del destinatario necesita un contexto seguro, normalmente mediante HTTPS, y compatibilidad con Web Workers y Origin Private File System. Las descargas cifradas también usan Web Crypto. El navegador almacena temporalmente la descarga, por lo que necesita suficiente espacio libre. Consulta los [requisitos de descarga del servidor](../server/installation.mdx#requisitos-para-las-descargas) para preparar el despliegue.
