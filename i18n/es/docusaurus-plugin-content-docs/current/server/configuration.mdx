@@ -13,7 +13,7 @@ El servidor *Miku Push!* es altamente configurable. Puedes usar un archivo YAML 
 
 Cuando el servidor se inicia, resuelve los valores de configuración en el siguiente orden de precedencia (de mayor a menor):
 
-1.  **Variables de Entorno**: Si una variable está establecida en el entorno, siempre tendrá precedencia sobre cualquier otra fuente.
+1. **Variables de entorno**. Tienen prioridad sobre YAML. Si una clave también aparece en el archivo `.env` del directorio de trabajo, el servidor usa primero el valor de ese archivo.
 2.  **Archivo YAML (`config.yaml`)**: Si no se encuentra ninguna variable de entorno, el servidor busca el valor en el archivo de configuración.
 3.  **Valores predeterminados incorporados**: Si una configuración falta tanto en las variables de entorno como en el archivo YAML, el servidor utiliza su valor predeterminado interno.
 
@@ -58,7 +58,7 @@ Si no se proporciona ninguna la opción `-c`, el servidor busca un archivo `conf
 
 Si no se encuentra ningún archivo en ninguna de estas ubicaciones, el servidor se inicia usando solo variables de entorno y valores predeterminados incorporados.
 
-El directorio de estado no sustituye a PostgreSQL ni al directorio de subidas. Conserva ambos directorios y la base de datos al recrear un contenedor o migrar la instalación. Si usas systemd, configura rutas absolutas para evitar depender del directorio de trabajo del servicio.
+Conserva los directorios de subidas y de estado al trasladar el servidor o recrear un contenedor. Si usas PostgreSQL, conserva también la base de datos. Con systemd, usa rutas absolutas para que el almacenamiento sea independiente del directorio de trabajo.
 
 ## Ajustes del servidor
 
@@ -118,9 +118,43 @@ MIKU_PUSH_SERVER_STATE_DIRECTORY=data/state
   </TabItem>
 </Tabs>
 
-## Base de datos (PostgreSQL)
+## Enlaces de la cabecera web
 
-Ajustes de conexión para tu base de datos PostgreSQL.
+Puedes cambiar el destino del logo y de los enlaces Documentación, Descargas y GitHub que aparecen en la cabecera de las páginas de descarga compartidas. Los menús de escritorio y móvil usan los mismos destinos.
+
+| Enlace | Clave YAML | Variable de entorno | Predeterminado |
+| :--- | :--- | :--- | :--- |
+| Logo e inicio | `web.home_link` | `MIKU_PUSH_WEB_HOME_LINK` | `/` |
+| Documentación | `web.docs_link` | `MIKU_PUSH_WEB_DOCS_LINK` | `/docs` |
+| Descargas | `web.download_link` | `MIKU_PUSH_WEB_DOWNLOAD_LINK` | `/#downloads` |
+| GitHub | `web.github_link` | `MIKU_PUSH_WEB_GITHUB_LINK` | `https://github.com/mikupush` |
+
+Configura los enlaces que quieras personalizar y reinicia el servidor para aplicar los cambios. Para cada enlace, el servidor usa la variable de entorno si está definida, luego el ajuste en YAML y, por último, el valor predeterminado de la tabla. El servidor usa el texto como destino del enlace sin validar el formato de la URL al arrancar. Cualquiera de las siguientes opciones dirige a los lectores a tu propio sitio de documentación.
+
+```yaml
+web:
+  docs_link: "https://docs.example.com/mikupush"
+```
+
+```bash
+MIKU_PUSH_WEB_DOCS_LINK="https://docs.example.com/mikupush"
+```
+
+Si probaste la configuración anterior, mueve los valores de `server.header_links` a la sección `web` en la raíz. Cambia las claves `home`, `docs`, `downloads` y `github` por las que aparecen en la tabla y sustituye las variables de entorno `MIKU_PUSH_SERVER_HEADER_*` por los nombres indicados.
+
+## Base de datos
+
+:::note
+Por ahora, PostgreSQL es la única base de datos relacional compatible. Si no configuras una base de datos, el servidor guarda por defecto los metadatos de las subidas en el sistema de ficheros.
+:::
+
+En ambos casos, el contenido de los archivos permanece en el directorio de subidas. Reinicia el servidor si cambias los ajustes de conexión.
+
+:::warning Al actualizar una instalación
+Si antes usabas los valores predeterminados de PostgreSQL, configura la conexión de forma explícita antes de actualizar para seguir viendo los registros. Para pasar al sistema de ficheros, [copia los registros](./migrate-upload-metadata.mdx) antes de retirar los ajustes de conexión. Cambiar la configuración por sí solo no mueve ni sincroniza los registros.
+:::
+
+Usa `GET /health?json` para comprobar la disponibilidad. El servidor abre el directorio de subidas en el modo de sistema de archivos o ejecuta `SELECT 1` en PostgreSQL. Si la comprobación tiene éxito, devuelve HTTP 200, aunque esto no garantiza permisos de escritura. Si falla, devuelve HTTP 500.
 
 <Tabs groupId="config-format">
   <TabItem value="yaml" label="YAML" default>

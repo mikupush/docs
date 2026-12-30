@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 When the server starts, it resolves configuration values in the following order of precedence (from highest to lowest):
 
-1.  **Environment Variables**: If a variable is set in the environment, it will always take precedence over any other source.
+1. **Environment variables** override YAML. If a key also appears in the working directory’s `.env` file, the server uses the value in that file first.
 2.  **YAML File (`config.yaml`)**: If no environment variable is found, the server looks for the value in the configuration file.
 3.  **Built-in Defaults**: If a setting is missing in both environment variables and the YAML file, the server uses its internal default value.
 
@@ -58,7 +58,7 @@ If no flag is provided, the server searches for a `config.yaml` file in the foll
 
 If no file is found in any of these locations, the server starts using only environment variables and built-in defaults.
 
-The state directory does not replace PostgreSQL or the upload directory. Preserve both directories and the database when recreating a container or moving an installation. With systemd, configure absolute paths so storage does not depend on the service working directory.
+Keep both the upload and state directories when moving the server or recreating a container. If you use PostgreSQL, preserve the database too. With systemd, use absolute paths so storage is independent of the working directory.
 
 ## Server Settings
 
@@ -118,9 +118,43 @@ MIKU_PUSH_SERVER_STATE_DIRECTORY=data/state
   </TabItem>
 </Tabs>
 
-## Database (PostgreSQL)
+## Web header links
 
-Connection settings for your PostgreSQL database.
+Set the destinations for the header logo and the Documentation, Downloads, and GitHub links on shared download pages. The desktop and mobile menus use the same destinations.
+
+| Link | YAML key | Environment variable | Default |
+| :--- | :--- | :--- | :--- |
+| Home logo | `web.home_link` | `MIKU_PUSH_WEB_HOME_LINK` | `/` |
+| Documentation | `web.docs_link` | `MIKU_PUSH_WEB_DOCS_LINK` | `/docs` |
+| Downloads | `web.download_link` | `MIKU_PUSH_WEB_DOWNLOAD_LINK` | `/#downloads` |
+| GitHub | `web.github_link` | `MIKU_PUSH_WEB_GITHUB_LINK` | `https://github.com/mikupush` |
+
+Set only the links you want to customize, then restart the server to apply the changes. For each link, the server uses the environment variable when set, then the YAML setting, then the default in the table. The server uses the text as the link destination without validating its URL format at startup. Either of the following settings sends readers to your own documentation site.
+
+```yaml
+web:
+  docs_link: "https://docs.example.com/mikupush"
+```
+
+```bash
+MIKU_PUSH_WEB_DOCS_LINK="https://docs.example.com/mikupush"
+```
+
+If you tried the earlier configuration, move the values from `server.header_links` to the root `web` section. Rename `home`, `docs`, `downloads`, and `github` to the YAML keys shown above, and replace the old `MIKU_PUSH_SERVER_HEADER_*` environment variables with the names in the table.
+
+## Database
+
+:::note
+PostgreSQL is currently the only supported relational database. If you don’t configure a database, the server stores upload metadata in the file system by default.
+:::
+
+File contents stay in the upload directory in both modes. Restart the server after changing the connection settings.
+
+:::warning Upgrading an existing server
+If you previously relied on PostgreSQL defaults, configure the connection explicitly before upgrading to keep your registrations visible. To switch to local metadata, [copy the registrations](./migrate-upload-metadata.mdx) before removing the connection settings. Changing configuration alone does not move or synchronize records.
+:::
+
+Use `GET /health?json` to check availability. The server opens the upload directory in filesystem mode or runs `SELECT 1` in PostgreSQL mode. A successful check returns HTTP 200 and does not guarantee write access. A failed check returns HTTP 500.
 
 <Tabs groupId="config-format">
   <TabItem value="yaml" label="YAML" default>
