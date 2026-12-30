@@ -2,21 +2,23 @@
 sidebar_position: 2
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Gestionar servidores
 
 Miku Push! viene con **mikupush.com** seleccionado (`https://share.mikupush.com`). Pulsa el nombre del servidor para elegir un destino reciente o abrir **Gestionar servidores**.
 
-[![Menú de destinos recientes y opción Gestionar servidores](/img/client/es/switch.png)](/img/client/es/switch.png)
+<Screenshot name="switch" width={1470} height={338} alt="Menú de destinos recientes y opción Gestionar servidores" />
 
 ## Añade un servidor
 
 En **Gestionar servidores**, pulsa **Añadir servidor** encima de la lista para abrir el formulario.
 
-[![Botón Añadir servidor encima de la lista de servidores guardados](/img/client/es/add-server.png)](/img/client/es/add-server.png)
+<Screenshot name="add-server" width={1470} height={378} alt="Botón Añadir servidor encima de la lista de servidores guardados" />
 
 Introduce la dirección del servidor. Puedes asignarle un alias para reconocerlo después. Pulsa **Probar conexión** para comprobar la dirección y luego **Guardar y conectar** para usarlo como destino de las subidas.
 
-[![Dirección del servidor, alias opcional y botones de conexión](/img/client/es/add.png)](/img/client/es/add.png)
+<Screenshot name="add" width={1470} height={810} alt="Dirección del servidor, alias opcional y botones de conexión" />
 
 Si el servidor se ejecuta en tu equipo, la dirección puede ser `http://localhost:8080`. Para compartir con otras personas, usa una dirección HTTPS accesible del servidor. Un enlace a localhost apunta al equipo de quien lo abre y no llegará a tu servidor. Para alojar tu propio servidor, sigue la [guía de instalación del servidor](../server/installation.mdx).
 
@@ -24,7 +26,7 @@ Si el servidor se ejecuta en tu equipo, la dirección puede ser `http://localhos
 
 Para cambiar a un servidor guardado, abre **Gestionar servidores** y pulsa el enchufe de su fila. En este ejemplo, pulsa el enchufe junto a **Atlas**. El enchufe verde identifica el servidor actual.
 
-[![Botón del enchufe para conectarse a Atlas](/img/client/es/servers.png)](/img/client/es/servers.png)
+<Screenshot name="servers" width={1470} height={518} alt="Botón del enchufe para conectarse a Atlas" />
 
 Al cambiar de servidor, cambian el destino de las nuevas subidas y el [historial](./completed-uploads.mdx) que ves.
 

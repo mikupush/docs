@@ -2,21 +2,23 @@
 sidebar_position: 2
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Managing servers
 
 Miku Push! comes with **mikupush.com** selected (`https://share.mikupush.com`). Click the server name to choose a recent destination or open **Manage servers**.
 
-[![Server menu with recent destinations and Manage servers](/img/client/en/switch.png)](/img/client/en/switch.png)
+<Screenshot name="switch" width={1470} height={338} alt="Server menu with recent destinations and Manage servers" />
 
 ## Add a server
 
 In **Manage servers**, click **Add server** above the list to open the form.
 
-[![Add server button above the list of saved servers](/img/client/en/add-server.png)](/img/client/en/add-server.png)
+<Screenshot name="add-server" width={1470} height={378} alt="Add server button above the list of saved servers" />
 
 Enter the server URL. You can give the server an alias to recognize it later. Click **Test connection** to check the address, then **Save and connect** to use it for uploads.
 
-[![Server address, optional alias and connection buttons](/img/client/en/add.png)](/img/client/en/add.png)
+<Screenshot name="add" width={1470} height={810} alt="Server address, optional alias and connection buttons" />
 
 For a server running on your own computer, the URL may be `http://localhost:8080`. For sharing with other people, use the server's reachable HTTPS address. A localhost link points to the recipient's own computer and will not reach your server. To host your own server, follow the [server installation guide](../server/installation.mdx).
 
@@ -24,7 +26,7 @@ For a server running on your own computer, the URL may be `http://localhost:8080
 
 To switch to a saved server, open **Manage servers** and click the plug in its row. In this example, click the plug next to **Atlas**. The green plug marks the current server.
 
-[![Plug button for connecting to Atlas](/img/client/en/servers.png)](/img/client/en/servers.png)
+<Screenshot name="servers" width={1470} height={518} alt="Plug button for connecting to Atlas" />
 
 Switching changes where new uploads go and which [history](./completed-uploads.mdx) you see.
 

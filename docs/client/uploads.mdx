@@ -2,6 +2,8 @@
 sidebar_position: 3
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Uploading files and folders
 
 Drag files or folders into **Now uploading**. When the list is empty, you can also click **Select a file** or **Select folder**. To add more files while a transfer is running, use the upload button at the top.
@@ -12,12 +14,12 @@ Miku Push! compresses each folder into a temporary ZIP file and leaves the origi
 
 When an upload finishes, click the chain icon in its row to copy the link. In this example, **Aurora.jpg** is ready to share. You can [find the link later in your history](./completed-uploads.mdx).
 
-[![Copy link button for Aurora.jpg](/img/client/en/queue.png)](/img/client/en/queue.png)
+<Screenshot name="queue" width={1470} height={495} alt="Copy link button for Aurora.jpg" />
 
 ## Cancel or retry
 
 To cancel an upload in progress, click the cross in its row. In this example, the cross cancels the upload of **Lisboa.zip**.
 
-[![Cancel upload button for Lisboa.zip](/img/client/en/cancel.png)](/img/client/en/cancel.png)
+<Screenshot name="cancel" width={1470} height={495} alt="Cancel upload button for Lisboa.zip" />
 
 If an upload fails, [check the error](./troubleshooting.mdx) and confirm the destination before clicking the circular arrow to retry. A retry uses the currently selected server and keeps the original [upload preferences](./upload-preferences.mdx).

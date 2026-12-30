@@ -2,11 +2,13 @@
 sidebar_position: 4
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Completed uploads
 
 To share a file again, select the [server](./servers.mdx) you uploaded it to, open **Completed uploads** and click the chain beside the file. In this example, we’re copying the link for **Hatsune Miku.png**.
 
-[![Copy link button for Hatsune Miku.png in the history](/img/client/en/history.png)](/img/client/en/history.png)
+<Screenshot name="history" width={1470} height={585} alt="Copy link button for Hatsune Miku.png in the history" />
 
 ## Check availability
 
@@ -14,7 +16,7 @@ The **Status** column shows **Completed** while the file registration is current
 
 Select **Check statuses** to check all uploads for the selected server immediately, including those checked recently. If a check is already in progress, the app lets it finish before accepting another. After a manual check, the next automatic check waits an hour.
 
-[![Check statuses button above the upload history](/img/client/en/check-statuses.png)](/img/client/en/check-statuses.png)
+<Screenshot name="check-statuses" width={1470} height={585} alt="Check statuses button above the upload history" />
 
 When you open **Completed uploads**, the app checks from newest to oldest and repeats the check at most once an hour while you stay on the page. Closing the window lets a check already in progress finish in the background as long as the app is running.
 
@@ -22,7 +24,7 @@ When you open **Completed uploads**, the app checks from newest to oldest and re
 
 If you see **Could not check upload statuses**, the history may show older information. This message alone does not mean the file was deleted.
 
-[![Error message after an unsuccessful status check](/img/client/en/history-error.png)](/img/client/en/history-error.png)
+<Screenshot name="history-error" width={1470} height={810} alt="Error message after an unsuccessful status check" />
 
 Check your connection and click **Check statuses** again. If the server is unreachable or its version does not support status checks, the app keeps the last saved statuses and check times.
 

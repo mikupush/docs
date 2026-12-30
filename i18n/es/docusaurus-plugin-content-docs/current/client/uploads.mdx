@@ -2,6 +2,8 @@
 sidebar_position: 3
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Subir archivos y carpetas
 
 Arrastra archivos o carpetas a **Subiendo ahora**. Si la lista está vacía, también puedes pulsar **Seleccionar un archivo** o **Seleccionar carpeta**. Para añadir más archivos mientras hay una transferencia en curso, usa el botón de subida de la parte superior.
@@ -12,12 +14,12 @@ Miku Push! comprime cada carpeta en un archivo ZIP temporal y conserva la carpet
 
 Cuando termine una subida, pulsa el icono de la cadena en su fila para copiar el enlace. En este ejemplo, **Aurora.jpg** ya se puede compartir. También puedes [recuperar el enlace desde el historial](./completed-uploads.mdx).
 
-[![Botón para copiar el enlace de Aurora.jpg](/img/client/es/queue.png)](/img/client/es/queue.png)
+<Screenshot name="queue" width={1470} height={495} alt="Botón para copiar el enlace de Aurora.jpg" />
 
 ## Cancela o reintenta una subida
 
 Para cancelar una subida en curso, pulsa la cruz de su fila. En este ejemplo, la cruz cancela la subida de **Lisboa.zip**.
 
-[![Botón para cancelar la subida de Lisboa.zip](/img/client/es/cancel.png)](/img/client/es/cancel.png)
+<Screenshot name="cancel" width={1470} height={495} alt="Botón para cancelar la subida de Lisboa.zip" />
 
 Si falla una subida, [revisa el error](./troubleshooting.mdx) y comprueba el destino antes de pulsar la flecha circular para reintentarlo. El reintento usa el servidor seleccionado en ese momento y conserva las [preferencias de subida](./upload-preferences.mdx) originales.
